@@ -8,8 +8,8 @@
   const choices = [...root.querySelectorAll('[data-discovery-choice]')];
   if (!fields[0].element || !fields[1].element || !choices.length) return;
 
-  const allowed = new Set(['bridal', 'luxury', 'events', 'season']);
-  let selected = 'bridal';
+  const allowed = new Set(['mall', 'catalog', 'fitting', 'flagship']);
+  let selected = 'mall';
   // The first audience is an example, not a choice made by the visitor.
   root.dataset.discoveryChosen = 'false';
 

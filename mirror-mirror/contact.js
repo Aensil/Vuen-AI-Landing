@@ -28,10 +28,10 @@
         <label class="contact-field" for="contact-audience"><span data-i18n="runtime.contact.audienceLabel">${t('runtime.contact.audienceLabel')}</span>
           <select id="contact-audience" name="audience">
             <option value="help" data-i18n="runtime.contact.audience.help">${t('runtime.contact.audience.help')}</option>
-            <option value="bridal" data-i18n="runtime.contact.audience.bridal">${t('runtime.contact.audience.bridal')}</option>
-            <option value="luxury" data-i18n="runtime.contact.audience.luxury">${t('runtime.contact.audience.luxury')}</option>
-            <option value="events" data-i18n="runtime.contact.audience.events">${t('runtime.contact.audience.events')}</option>
-            <option value="season" data-i18n="runtime.contact.audience.season">${t('runtime.contact.audience.season')}</option>
+            <option value="mall" data-i18n="runtime.contact.audience.mall">${t('runtime.contact.audience.mall')}</option>
+            <option value="catalog" data-i18n="runtime.contact.audience.catalog">${t('runtime.contact.audience.catalog')}</option>
+            <option value="fitting" data-i18n="runtime.contact.audience.fitting">${t('runtime.contact.audience.fitting')}</option>
+            <option value="flagship" data-i18n="runtime.contact.audience.flagship">${t('runtime.contact.audience.flagship')}</option>
           </select>
         </label>
         <label class="contact-field" for="contact-interest"><span data-i18n="runtime.contact.versionLabel">${t('runtime.contact.versionLabel')}</span>
@@ -69,7 +69,7 @@
     let copyToken = 0;
     let copyLabelKey = 'runtime.contact.copy';
     let statusMessage = null;
-    const audienceValues = new Set(['bridal', 'luxury', 'events', 'season']);
+    const audienceValues = new Set(['mall', 'catalog', 'fitting', 'flagship']);
 
     const chosenAudience = () => {
       const discovery = document.querySelector('[data-discovery]');
@@ -97,11 +97,10 @@
         t('runtime.contact.email.greeting'), '',
         t(`runtime.contact.email.${version}`),
         '', `${t('runtime.contact.email.audience')} ${t(`runtime.contact.audience.${selectedAudience}`)}`,
-        '', t('runtime.contact.email.brand'), t('runtime.contact.email.collection'),
+        '', t('runtime.contact.email.brand'),
         t('runtime.contact.email.location'),
+        t('runtime.contact.email.collection'),
         '', t(promptKey('current')),
-        '', t(promptKey('cause')),
-        '', t(promptKey('frequencyImpact')),
         '', t(promptKey('change')),
         '', t('runtime.contact.email.thanks'),
       ].join('\n');
