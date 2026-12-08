@@ -190,7 +190,22 @@
     "gap.faq.salesA": "In 2026’s attention economy—just like experiential restaurants taking over social media—shoppers walk into stores that offer something interactive and worth sharing. The 30-inch tablet stops walk-by traffic in 5 seconds, doubles time spent exploring your catalog, sparks organic social posts, and sends confident buyers into your fitting rooms.",
     "gap.contact.small": "15-minute private demo with 5 of your own pieces · Built for 1 to 20+ stores.",
     "gap.live.stepsLabel": "5-SECOND FLOOR FLOW",
-    "gap.example": "Illustrative scene"
+    "gap.example": "30\" tablet in store",
+    "hero.metric1.label": "Live try-on · zero undressing",
+    "hero.metric2.label": "Looks explored per visit",
+    "hero.metric3.label": "Stores on 1 catalog",
+    "hero.chip": "30\" touchscreen tablet · shoppers film & share",
+    "ticker.1": "30\" Interactive Touchscreen Tablet",
+    "ticker.2": "5-Second Try-On · Zero Undressing",
+    "ticker.3": "Stand Out Among 80 Mall Stores",
+    "ticker.4": "Unlock All 5,000+ Catalog Items",
+    "ticker.5": "Keep 20 Fitting Rooms Flowing",
+    "ticker.6": "Organic Social Media Buzz",
+    "ticker.7": "Scale From 1 Flagship to 20+ Doors",
+    "live.reel.hud.0": "01 · Tap any look on the 30\" touchscreen tablet",
+    "live.reel.hud.1": "02 · Moves live in 5s—big smiles, zero undressing",
+    "live.reel.hud.2": "03 · Film for social media & head straight to buy",
+    "setup.ownerPill": "1 connected catalog · 1 to 20+ thriving stores"
   },
   "es": {
     "lang.group": "Idioma",
@@ -373,7 +388,22 @@
     "gap.faq.salesA": "En la economía de la atención de 2026 —igual que los restaurantes experienciales que arrasan en redes sociales— la gente entra a los lugares que ofrecen algo nuevo que vale la pena vivir y compartir. La tablet de 30 pulgadas detiene el tráfico frente a tu tienda en 5 segundos, duplica el tiempo explorando tus colecciones, impulsa videos orgánicos en redes y lleva compradores decididos al probador.",
     "gap.contact.small": "Demo privada de 15 min con 5 prendas tuyas · Creado para 1 a 20+ tiendas.",
     "gap.live.stepsLabel": "FLUJO EN TIENDA EN 5 SEGUNDOS",
-    "gap.example": "Escena ilustrativa"
+    "gap.example": "Tablet de 30\" en tienda",
+    "hero.metric1.label": "En vivo · sin desvestirse",
+    "hero.metric2.label": "Looks probados por visita",
+    "hero.metric3.label": "Tiendas con 1 catálogo",
+    "hero.chip": "Tablet táctil de 30\" · experiencia viral en tienda",
+    "ticker.1": "Tablet Táctil Interactiva de 30\"",
+    "ticker.2": "Prueba en 5 Segundos · Sin Desvestirse",
+    "ticker.3": "Destaca Frente a 80 Tiendas del Mall",
+    "ticker.4": "Activa Tus 5.000+ Prendas en Piso",
+    "ticker.5": "Agiliza Tus 20 Probadores en Hora Pico",
+    "ticker.6": "Contenido Viral Orgánico en Redes",
+    "ticker.7": "Escala de 1 Tienda Insignia a 20+ Locales",
+    "live.reel.hud.0": "01 · Tocan cualquier look en la tablet táctil de 30\"",
+    "live.reel.hud.1": "02 · Se ven en vivo en 5 s: sonrisas y cero cambiarse",
+    "live.reel.hud.2": "03 · Graban para redes y pasan directo a comprar",
+    "setup.ownerPill": "1 catálogo conectado · 1 a 20+ tiendas vibrantes"
   }
 };
   const t = (key, params = {}) => {
