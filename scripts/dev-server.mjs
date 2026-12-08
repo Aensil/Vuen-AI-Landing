@@ -73,5 +73,5 @@ createServer(async (request, response) => {
   response.on('close', () => stream.destroy());
   stream.pipe(response);
 }).listen(port, '127.0.0.1', () => {
-  console.log(`Mirror Mirror & Visual Data Agent preview: http://127.0.0.1:${port} (video byte ranges enabled)`);
+  console.log(`Mirror Mirror preview: http://127.0.0.1:${port} (video byte ranges enabled)`);
 });

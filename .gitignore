@@ -32,8 +32,9 @@ Thumbs.db
 # Local Netlify folder
 .netlify/
 
-# Vite
+# Vite & TypeScript
 *.local
+*.tsbuildinfo
 
 # Package lock (optional - uncomment if you want to ignore)
 # package-lock.json

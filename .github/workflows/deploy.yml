@@ -86,7 +86,7 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Copy index.html to 404.html for SPA routing
+      - name: Copy Mirror Mirror index.html to 404.html fallback
         run: cp ./dist/index.html ./dist/404.html
 
       - name: Setup Pages
@@ -119,7 +119,7 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Verify both published product pages
+      - name: Verify published Mirror Mirror page
         run: node scripts/verify-live-site.mjs
 
 

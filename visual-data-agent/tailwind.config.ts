@@ -1,12 +1,14 @@
+import path from "path";
 import type { Config } from "tailwindcss";
 
 export default {
   darkMode: ["class"],
   content: [
-    "./pages/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-    "./app/**/*.{ts,tsx}",
-    "./src/**/*.{ts,tsx}",
+    path.resolve(__dirname, "./index.html"),
+    path.resolve(__dirname, "./pages/**/*.{ts,tsx}"),
+    path.resolve(__dirname, "./components/**/*.{ts,tsx}"),
+    path.resolve(__dirname, "./app/**/*.{ts,tsx}"),
+    path.resolve(__dirname, "./src/**/*.{ts,tsx}"),
   ],
   prefix: "",
   theme: {

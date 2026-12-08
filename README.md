@@ -1,11 +1,9 @@
-# Vuen AI – Mirror Mirror and Visual Data Agent
+# Vuen AI – Mirror Mirror
 
-One website for two products, with a product switch above each header:
+Repository organized into two separate website folders, with only **Mirror Mirror** published to GitHub Pages:
 
-- `/` — Mirror Mirror, the default landing page. Its static source and original assets live in `mirror-mirror/`.
-- `/visual-data-agent/` — Visual Data Agent. Its React source remains in `src/`.
-
-Each product keeps its existing copy, colors, fonts, translations, and interactions. The build keeps the two designs in separate documents so their styles do not conflict.
+- `mirror-mirror/` — **Mirror Mirror** (live landing page deployed to GitHub Pages at `/` on `vuen.ai`).
+- `visual-data-agent/` — **Visual Data Agent** (preserved React/Vite website source code, hidden and excluded from the published `dist/` build so it cannot be publicly accessed).
 
 Visual Data Agent is a voice-first product that turns spoken questions into live charts, flows, and dashboards from your own data in seconds.
 
@@ -40,51 +38,24 @@ Vuen AI is a business intelligence product that replaces traditional dashboards 
 ## Project Structure
 
 ```
-src/
-├── App.tsx                     # Root component with routing
-├── main.tsx                    # Entry point
-├── components/
-│   ├── Header.tsx              # Fixed navigation header
-│   ├── CTAButton.tsx           # Reusable call-to-action button
-│   ├── CustomCursor.tsx        # Custom cursor effect
-│   ├── LanguageSwitcher.tsx    # Language selection dropdown
-│   ├── ParticleBackground.tsx  # Animated particle background
-│   ├── SEO.tsx                 # Per-page SEO meta tags
-│   ├── WaitlistModal.tsx       # Waitlist signup modal
-│   └── sections/
-│       ├── HeroSection.tsx     # Hero with interactive dashboard mock
-│       ├── SocialProofSection.tsx
-│       ├── FeaturesSection.tsx # Product features grid
-│       ├── TestimonialsSection.tsx
-│       ├── PricingSection.tsx  # Free / Pro / Enterprise plans
-│       ├── CTASection.tsx      # Final call-to-action
-│       ├── Footer.tsx
-│       └── ...                 # Additional sections
-├── pages/
-│   ├── Index.tsx               # Main landing page
-│   ├── ComingSoon.tsx          # Placeholder for unbuilt pages
-│   └── legal/
-│       ├── Privacy.tsx
-│       ├── Terms.tsx
-│       └── Security.tsx
-├── config/
-│   └── site.ts                 # Centralized config: domains, SEO, navigation, social links
-├── hooks/
-│   ├── useLanguage.tsx         # Language context provider
-│   ├── useTranslation.ts      # Translation hook (i18n)
-│   └── useTheme.tsx            # Dark/light mode with system preference detection
-├── i18n/
-│   ├── index.ts                # Translation loader with English fallback
-│   └── translations/
-│       ├── en.json             # English (default)
-│       ├── es.json             # Spanish
-│       ├── fr.json             # French
-│       ├── zh.json             # Mandarin Chinese
-│       ├── hi.json             # Hindi
-│       └── ar.json             # Arabic
-└── lib/
-    ├── languageDetection.ts    # Auto-detect language via IP geolocation
-    └── supabaseclient.ts       # Supabase client (legacy, login redirects to app.vuen.ai)
+.
+├── mirror-mirror/              # Website 1 (LIVE on GitHub Pages at /)
+│   ├── index.html              # Mirror Mirror landing page
+│   ├── *.css / *.js            # Mirror Mirror styles, interactions, and EN/ES i18n
+│   └── assets/                 # Fonts, images, and demo videos
+├── visual-data-agent/          # Website 2 (PRESERVED & HIDDEN — not published to dist/)
+│   ├── index.html              # Vite HTML entry
+│   ├── public/                 # Static public assets
+│   ├── vite.config.ts          # Vite configuration
+│   ├── tailwind.config.ts      # Tailwind CSS configuration
+│   ├── postcss.config.js       # PostCSS configuration
+│   ├── tsconfig*.json          # TypeScript configurations
+│   └── src/                    # React components, pages, hooks, and i18n
+├── scripts/
+│   ├── build-site.mjs          # Publishes mirror-mirror/ + CNAME to dist/ (type-checks visual-data-agent/)
+│   ├── dev-server.mjs          # Local static preview server for dist/
+│   └── verify-live-site.mjs    # Post-deploy check that Mirror Mirror is live and Visual Data Agent is 404
+└── CNAME                       # GitHub Pages custom domain (vuen.ai)
 ```
 
 ## Design System
@@ -123,7 +94,7 @@ Language is auto-detected via IP geolocation (ipapi.co) and browser preferences,
 # Install dependencies
 npm ci
 
-# Build both products, then serve the combined site (port 4173)
+# Build Mirror Mirror and serve the published site (port 4173)
 npm run build
 npm run dev
 
@@ -149,7 +120,7 @@ No environment variables are required for the landing page. The app redirects au
 
 ## Deployment
 
-The site deploys automatically to GitHub Pages on every push to `main` via the `.github/workflows/deploy.yml` workflow. When legacy Pages publishing is enabled, it waits for the matching `pages build and deployment` run to finish before building and publishing the compiled site, so branch/Jekyll publishing cannot overwrite the final deployment. Each custom deployment verifies both live product pages, legal deep links, and their scripts/styles.
+The site deploys automatically to GitHub Pages on every push to `main` via the `.github/workflows/deploy.yml` workflow. When legacy Pages publishing is enabled, it waits for the matching `pages build and deployment` run to finish before building and publishing the compiled site, so branch/Jekyll publishing cannot overwrite the final deployment. Each custom deployment verifies the live Mirror Mirror page, its scripts/styles, and confirms Visual Data Agent routes remain hidden.
 
 The preferred repository setting is **Settings → Pages → Build and deployment → Source → GitHub Actions**. This disables the legacy publisher; the workflow remains compatible while legacy publishing is enabled.
 
@@ -157,11 +128,11 @@ The custom workflow:
 
 1. Checks out code
 2. Installs dependencies (`npm ci`)
-3. Builds Visual Data Agent under `dist/visual-data-agent/`, copies Mirror Mirror to `dist/`, and emits HTML files for Visual Data Agent deep links
+3. Type-checks preserved source and copies Mirror Mirror to `dist/` (keeping Visual Data Agent excluded from `dist/`)
 4. Copies the Mirror Mirror entry to the root `404.html` fallback
 5. Deploys the `dist/` directory to GitHub Pages
 
-The custom domain `vuen.ai` is configured via the root `CNAME` file, which the combined build copies to `dist/CNAME`. Visual Data Agent legal and placeholder routes have their own `index.html` files so direct navigation and refresh work on GitHub Pages.
+The custom domain `vuen.ai` is configured via the root `CNAME` file, which the build copies to `dist/CNAME`.
 
 ## Build Optimizations
 

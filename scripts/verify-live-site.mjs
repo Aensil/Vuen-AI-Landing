@@ -6,11 +6,11 @@ const domain = (await readFile(new URL('../CNAME', import.meta.url), 'utf8')).tr
 const origin = new URL(process.argv[2] || `https://${domain}/`);
 const attempts = Number(process.env.VERIFY_ATTEMPTS || 12);
 
-async function fetchPage(path) {
+async function fetchPage(path, expectedStatus = 200) {
   const url = new URL(path, origin);
   url.searchParams.set('deployment-check', Date.now().toString());
   const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(15000) });
-  assert.equal(response.status, 200, `${path} must return HTTP 200`);
+  assert.equal(response.status, expectedStatus, `${path} must return HTTP ${expectedStatus}`);
   return response.text();
 }
 
@@ -32,18 +32,17 @@ async function verifyAssets(html) {
 async function verify() {
   const mirror = await fetchPage('/');
   assert.match(mirror, /<title[^>]*>Mirror Mirror/, 'The main address must serve the built Mirror Mirror page');
-  assert.match(mirror, /class="product-switcher"/, 'Mirror Mirror must include the product switch');
-  assert.match(mirror, /href="\/visual-data-agent\/"/, 'The switch must link to Visual Data Agent');
+  assert(!mirror.includes('class="product-switcher"'), 'Mirror Mirror must not include the product switch');
+  assert(!mirror.includes('/visual-data-agent/'), 'Mirror Mirror must not link to Visual Data Agent');
   assert(!mirror.includes('/src/main.tsx'), 'The main address must never serve uncompiled source');
 
-  const visual = await fetchPage('/visual-data-agent/');
-  assert.match(visual, /src="\/visual-data-agent\/assets\/[^\"]+\.js"/, 'Visual Data Agent must load its compiled bundle');
+  const visual = await fetchPage('/visual-data-agent/', 404);
+  assert(!/src="\/visual-data-agent\/assets\/[^\"]+\.js"/.test(visual), 'Visual Data Agent must not be accessible');
   assert(!visual.includes('/src/main.tsx'), 'Visual Data Agent must never serve uncompiled source');
-  const privacy = await fetchPage('/visual-data-agent/legal/privacy/');
-  assert.match(privacy, /src="\/visual-data-agent\/assets\/[^\"]+\.js"/, 'Direct legal links must load the compiled app');
+  const privacy = await fetchPage('/visual-data-agent/legal/privacy/', 404);
+  assert(!/src="\/visual-data-agent\/assets\/[^\"]+\.js"/.test(privacy), 'Visual Data Agent legal links must not be accessible');
   await verifyAssets(mirror);
-  await verifyAssets(visual);
-  console.log(`Verified ${origin.origin}: Mirror Mirror, Visual Data Agent, product route, legal deep link, and script/style assets.`);
+  console.log(`Verified ${origin.origin}: Mirror Mirror only (Visual Data Agent hidden) and script/style assets.`);
 }
 
 for (let attempt = 1; attempt <= attempts; attempt++) {

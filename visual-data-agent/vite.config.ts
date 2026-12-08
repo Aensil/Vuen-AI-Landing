@@ -4,6 +4,7 @@ import path from 'path';
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  root: __dirname,
   base: '/visual-data-agent/',
   plugins: [react()],
   resolve: {
@@ -16,7 +17,8 @@ export default defineConfig({
     host: true,
   },
   build: {
-    outDir: 'dist/visual-data-agent',
+    outDir: path.resolve(__dirname, '../dist/visual-data-agent'),
+    emptyOutDir: true,
     sourcemap: false,
     minify: 'terser',
     terserOptions: {
