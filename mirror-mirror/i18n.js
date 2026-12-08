@@ -138,7 +138,7 @@
     "gap.nav.proof": "See it live",
     "gap.nav.brand": "Pilot & scale",
     "gap.nav.talk": "Book live demo <span aria-hidden=\"true\">↗</span>",
-    "gap.hero.action": "See how you win the floor <span aria-hidden=\"true\">↓</span>",
+    "gap.hero.action": "Book 15-min live demo <span aria-hidden=\"true\">↗</span>",
     "gap.hero.scene": "A shopper stands in front of the 30-inch interactive tablet without undressing while the screen shows her wearing a jacket from the store catalog.",
     "gap.hero.tag": "5 seconds. Zero undressing. Zero pressure.",
     "gap.hero.caption": "Illustrative floor setup · 30\" interactive tablet",
@@ -205,7 +205,8 @@
     "live.reel.hud.0": "01 · Tap any look on the 30\" touchscreen tablet",
     "live.reel.hud.1": "02 · Moves live in 5s—big smiles, zero undressing",
     "live.reel.hud.2": "03 · Film for social media & head straight to buy",
-    "setup.ownerPill": "1 connected catalog · 1 to 20+ thriving stores"
+    "setup.ownerPill": "1 connected catalog · 1 to 20+ thriving stores",
+    "contact.calendarLink": "Reserve your slot on Google Calendar <span aria-hidden=\"true\">↗</span>"
   },
   "es": {
     "lang.group": "Idioma",
@@ -336,7 +337,7 @@
     "gap.nav.proof": "Míralo en vivo",
     "gap.nav.brand": "Piloto y escala",
     "gap.nav.talk": "Agendar demo <span aria-hidden=\"true\">↗</span>",
-    "gap.hero.action": "Descubre cómo ganar en tu piso <span aria-hidden=\"true\">↓</span>",
+    "gap.hero.action": "Agenda tu demo en vivo <span aria-hidden=\"true\">↗</span>",
     "gap.hero.scene": "Una cliente frente a la tablet interactiva de 30 pulgadas sin cambiarse de ropa, viéndose en pantalla con una chaqueta del catálogo de la tienda.",
     "gap.hero.tag": "5 segundos. Sin desvestirse. Sin presión.",
     "gap.hero.caption": "Vista ilustrativa en tienda · Tablet interactiva de 30\"",
@@ -403,7 +404,8 @@
     "live.reel.hud.0": "01 · Tocan cualquier look en la tablet táctil de 30\"",
     "live.reel.hud.1": "02 · Se ven en vivo en 5 s: sonrisas y cero cambiarse",
     "live.reel.hud.2": "03 · Graban para redes y pasan directo a comprar",
-    "setup.ownerPill": "1 catálogo conectado · 1 a 20+ tiendas vibrantes"
+    "setup.ownerPill": "1 catálogo conectado · 1 a 20+ tiendas vibrantes",
+    "contact.calendarLink": "Reserva tu espacio en Google Calendar <span aria-hidden=\"true\">↗</span>"
   }
 };
   const t = (key, params = {}) => {

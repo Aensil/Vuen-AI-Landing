@@ -3,6 +3,7 @@
   const initializeContact = () => {
     if (document.getElementById('contact-dialog')) return;
 
+    const calendarUrl = 'https://calendar.app.google/Sw2B8bpWZbLerydw6';
     const email = 'enoc.silva@vuen.ai';
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const dialog = document.createElement('dialog');
@@ -18,7 +19,7 @@
       <h2 id="contact-title" class="contact-title" data-i18n="runtime.contact.title">${t('runtime.contact.title')}</h2>
       <p id="contact-intro" class="contact-intro" data-i18n="runtime.contact.intro">${t('runtime.contact.intro')}</p>
       <div class="contact-direct">
-        <a class="contact-email-link" href="mailto:${email}" aria-label="${t('runtime.contact.emailLabel', { email })}">${email}</a>
+        <a class="contact-email-link" href="${calendarUrl}" target="_blank" rel="noopener noreferrer" aria-label="${t('runtime.contact.emailLabel', { email: calendarUrl })}">${calendarUrl}</a>
         <button class="contact-copy" type="button" aria-label="${t('runtime.contact.copyLabel')}" data-i18n-aria-label="runtime.contact.copyLabel">
           <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M15 5V4H4v11h1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
           <span>${t('runtime.contact.copy')}</span>
@@ -43,7 +44,7 @@
           </select>
         </label>
         <p id="contact-version-note" class="contact-version-note"></p>
-        <a class="contact-submit" href="mailto:${email}"><span data-i18n="runtime.contact.openDraft">${t('runtime.contact.openDraft')}</span>
+        <a class="contact-submit" href="${calendarUrl}" target="_blank" rel="noopener noreferrer"><span data-i18n="runtime.contact.openDraft">${t('runtime.contact.openDraft')}</span>
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
         </a>
         <p class="contact-note" data-i18n="runtime.contact.draftNote">${t('runtime.contact.draftNote')}</p>
@@ -104,14 +105,14 @@
         '', t(promptKey('change')),
         '', t('runtime.contact.email.thanks'),
       ].join('\n');
-      draftLink.href = `mailto:${email}?subject=${encodeURIComponent(t('runtime.contact.email.subject'))}&body=${encodeURIComponent(body)}`;
+      draftLink.href = calendarUrl;
     };
     audience.value = 'help';
     updateEmailDraft();
     document.addEventListener('mirror:languagechange', () => {
       // Keep the existing select, selected option, focus, dialog and handlers.
       // Static leaf labels are translated by the core before this event.
-      dialog.querySelector('.contact-email-link').setAttribute('aria-label', t('runtime.contact.emailLabel', { email }));
+      dialog.querySelector('.contact-email-link').setAttribute('aria-label', t('runtime.contact.emailLabel', { email: calendarUrl }));
       updateEmailDraft();
       renderStatus();
     });
@@ -266,13 +267,13 @@
     copyButton.addEventListener('click', async () => {
       const token = ++copyToken;
       try {
-        await navigator.clipboard.writeText(email);
+        await navigator.clipboard.writeText(calendarUrl);
         if (token !== copyToken || !dialog.open) return;
         copyLabelKey = 'runtime.contact.copied';
         setStatus('runtime.contact.copySuccess');
       } catch {
         if (token !== copyToken || !dialog.open) return;
-        setStatus('runtime.contact.copyFailure', { email });
+        setStatus('runtime.contact.copyFailure', { email: calendarUrl });
       }
     });
   };

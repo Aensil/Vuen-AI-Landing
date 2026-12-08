@@ -58,6 +58,18 @@ html.motion-ready [data-animate].is-inview {
 }
 
 /* 3. Tactile Button & Card Micro-Physics */
+.mobile-nav > a.button {
+  font-size: 14px;
+  justify-content: space-between;
+  border-bottom-color: var(--brand);
+}
+.contact-actions > a.button {
+  text-decoration: none;
+  margin-top: 0;
+}
+.hero-actions .button:hover > span {
+  transform: translate3d(3px, -2px, 0);
+}
 .button,
 .nav-contact {
   position: relative;
@@ -84,9 +96,6 @@ html.motion-ready [data-animate].is-inview {
 .nav-contact:hover > span,
 .text-link:hover > span {
   transform: translate3d(3px, -2px, 0);
-}
-.hero-actions .button:hover > span {
-  transform: translate3d(0, 3px, 0);
 }
 
 /* 4. Hero Visual Metrics Strip & Living 30" Tablet Frame */
